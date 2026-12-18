@@ -59,16 +59,10 @@ class InMemoryCache<K, V> implements SimpleCache<K, V> {
         CacheEntry<V> vCacheEntry = this.cacheEntries.get(key);
 
         if (vCacheEntry != null) {
-            if (!vCacheEntry.isExpired()) {
+            return vCacheEntry.isExpired() ? Optional.empty() : Optional.ofNullable(vCacheEntry.getValue());
 
-                V cacheVal = vCacheEntry.getValue();
-                return Optional.of(cacheVal);
-            } else {
-                return Optional.empty();
-
-            }
         } else {
-            System.out.printf("The key %s does nit exists in cache", key);
+            System.out.printf("The key %s does not exists in cache!", key);
             return Optional.empty();
         }
     }
@@ -89,11 +83,11 @@ class InMemoryCache<K, V> implements SimpleCache<K, V> {
         Optional<String> value = cache.get_2("kmd");
         if (value.isPresent()) {
             System.out.printf("The key kmd is present, value = %s", value.get());
-        }else{
+        } else {
             System.out.println("the key kmd does not exists ");
         }
 
-        //Another way to use , use a conusmer
+        //Another way to use , use a consumer
 
         System.out.println("\nanother test");
         Optional<String> value1 = cache.get_2("kmd");

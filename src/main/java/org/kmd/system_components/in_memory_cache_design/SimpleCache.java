@@ -9,5 +9,4 @@ interface SimpleCache<K, V> {
     V get(K key);
     Optional<V> get_2(K key);
 
-
 }
